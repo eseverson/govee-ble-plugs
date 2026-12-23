@@ -68,3 +68,66 @@ probe_color_read:
           min: 1
           max: 32
           mode: box
+
+send_raw_frames:
+  name: Send raw frames
+  description: >-
+    Write raw protocol frames to a Govee BLE device, through whichever adapter Home Assistant
+    uses to reach it. For reverse-engineering and recovery: it sends what you give it, with no
+    check that the opcode is known or safe, so a wrong frame can change settings or leave a
+    device unusable. The device must be advertising, and does not have to be set up as an entry.
+  fields:
+    address:
+      name: Address
+      description: The device's Bluetooth address.
+      required: true
+      example: "D4:AD:FC:00:00:01"
+      selector:
+        text:
+    frames:
+      name: Frames
+      description: >-
+        One frame per line (or a list). Separators inside a frame are ignored, and each frame
+        is padded to 20 bytes. Sent in the order given.
+      required: true
+      example: "aa 01\n33 01 01"
+      selector:
+        text:
+          multiline: true
+    token:
+      name: Token
+      description: >-
+        Auth token, hex. If given, the session authenticates with it before sending the frames.
+      example: "0102030405060708"
+      selector:
+        text:
+    delay:
+      name: Delay
+      description: Seconds between frames. The Govee app waits 0.3 s in multi-frame sequences.
+      default: 0.3
+      selector:
+        number:
+          min: 0
+          max: 10
+          step: 0.05
+          unit_of_measurement: s
+    wait:
+      name: Wait for replies
+      description: >-
+        Seconds to keep listening after the last frame, returned as the service response.
+        Leave at 0 for commands that do not answer.
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 0.5
+          unit_of_measurement: s
+    checksum:
+      name: Fill in the check byte
+      description: >-
+        Set byte 19 to the XOR of the frame, as the protocol requires. Turn off only to send a
+        deliberately wrong check byte.
+      default: true
+      selector:
+        boolean:

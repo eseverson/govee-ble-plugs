@@ -14,6 +14,7 @@ from .const import DOMAIN, CONF_ENABLE_POLLING, CONF_GENERIC_DRIVER, DEFAULT_GEN
 from .coordinator import GoveePlugDataUpdateCoordinator
 
 from .plugs import GoveePlugApi
+from .raw import async_register as async_register_raw_service
 from .devices import get_api_by_model, default_enable_polling
 
 PLATFORMS: list[str] = [Platform.SWITCH, Platform.LIGHT, Platform.SENSOR]
@@ -22,7 +23,11 @@ OLD_DOMAIN = "govee-ble-plugs"
 
 
 async def async_setup(hass: HomeAssistant, _config: dict) -> bool:
-    """Migrate config entries from old govee-ble-plugs domain."""
+    """Register the raw-frame service, and migrate entries from the old domain."""
+    # Registered here, not per entry: it addresses any device Home Assistant can see,
+    # including ones that are not set up as entries.
+    async_register_raw_service(hass)
+
     old_entries = hass.config_entries.async_entries(OLD_DOMAIN)
     if not old_entries:
         return True

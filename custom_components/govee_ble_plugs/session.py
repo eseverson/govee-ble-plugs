@@ -113,6 +113,25 @@ class GoveeBleSession:
                 break
         return frames
 
+    async def collect(self, timeout: float, idle: float = 0.4) -> list[bytes]:
+        """Collect decrypted frames the device pushes, until a quiet gap or ``timeout``.
+
+        ``query`` is the same wait with a write in front; this is for callers that have
+        already written (several frames, say) and only want what comes back.
+        """
+        frames: list[bytes] = []
+        loop = asyncio.get_event_loop()
+        deadline = loop.time() + timeout
+        while True:
+            remaining = min(idle, deadline - loop.time())
+            if remaining <= 0:
+                break
+            try:
+                frames.append(await asyncio.wait_for(self._q.get(), remaining))
+            except asyncio.TimeoutError:
+                break
+        return frames
+
     # ---- protocol steps ----
     async def open_session(self, timeout: float = 3.0) -> None:
         """0xE7 exchange: capture the 16-byte material from the E7 01 reply, then E7 02, then
