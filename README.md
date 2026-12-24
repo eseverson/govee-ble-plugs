@@ -4,6 +4,14 @@
 
 Local control and monitoring of Govee Bluetooth Low Energy (BLE) devices — smart plugs, lights, thermo-hygrometer sensors, and kitchen/air appliances — directly from Home Assistant, with no cloud account and no bridge.
 
+> [!WARNING]
+> **Unmaintained — I am no longer developing this integration.**
+>
+> Every Govee device I had has since either broken or been reflashed to ESPHome, so there is no hardware left here to test against. The code works as of the last commit and is left up for whoever finds it useful, but nothing more is planned.
+>
+> - **Issues and pull requests are not being reviewed.** Fork it freely — no need to ask first.
+> - **If you have an H5080**, reflashing it to ESPHome is the better long-term answer than tracking Govee's firmware: full local control, no encrypted BLE session to keep up with, and no OTA that can take it away again. *(Reflashing guide and tooling: link to come.)*
+
 > [!IMPORTANT]
 > **This is an independent project, not a drop-in replacement for the original.**
 >
